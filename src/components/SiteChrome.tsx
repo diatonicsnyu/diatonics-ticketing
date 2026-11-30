@@ -20,9 +20,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       )}
       <header className="border-b border-edge bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link href="/" className="flex items-center gap-3" aria-label="Diatonics home">
-            <Image src={logo} alt="" width={48} height={48} priority />
-            <span className="font-display text-xl font-bold">Diatonics</span>
+          <Link href="/" className="flex items-center gap-2 sm:gap-3" aria-label="Diatonics home">
+            <Image src={logo} alt="" width={48} height={48} priority className="h-10 w-10 sm:h-12 sm:w-12" />
+            <span className="font-display text-lg font-bold sm:text-xl">Diatonics</span>
           </Link>
           <div className="flex items-center gap-2">
             <Link href="/help" className="rounded-sm border border-edge bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition hover:-translate-y-px hover:border-burgundy hover:shadow-md">
@@ -47,6 +47,14 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             <Link href="/help" className="rounded-sm border border-edge bg-white px-3 py-1.5 font-semibold text-ink shadow-sm transition hover:border-burgundy">
               Help
             </Link>
+            <a href="https://www.instagram.com/nyu.diatonics/" target="_blank" rel="noopener noreferrer"
+              className="rounded-sm border border-edge bg-white px-3 py-1.5 font-semibold text-ink shadow-sm transition hover:border-burgundy">
+              Instagram @nyu.diatonics
+            </a>
+            <a href="mailto:diatonics.nyu@gmail.com"
+              className="rounded-sm border border-edge bg-white px-3 py-1.5 font-semibold text-ink shadow-sm transition hover:border-burgundy">
+              Contact: diatonics.nyu@gmail.com
+            </a>
           </span>
           <span>Diatonics A Cappella · New York City</span>
         </div>

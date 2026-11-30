@@ -34,26 +34,16 @@ export default async function HomePage() {
 
   return (
     <SiteChrome>
-      {/* Welcome band (SPEC §13: fuller, outlined boxes) */}
-      <section className="flex flex-col items-center gap-4 rounded-sm border border-edge bg-gradient-to-b from-white to-[#ddeefa] px-6 py-10 text-center">
-        <Image src={logo} alt="Diatonics logo" width={170} height={170} priority />
-        <h1 className="font-display text-4xl font-black sm:text-5xl">Diatonics A Cappella</h1>
-        <p className="max-w-2xl text-lg">An independent a cappella group from New York City. Come hear us live!</p>
-        <div className="mt-2 flex flex-wrap justify-center gap-3">
-          {next && (
-            <a href="#shows" className="font-display rounded-sm bg-burgundy px-6 py-3 font-bold text-white shadow-sm transition hover:-translate-y-px hover:bg-burgundy-bright hover:shadow-md">
-              See upcoming shows
-            </a>
-          )}
-          <Link href="/donate" className="font-display rounded-sm border border-edge bg-white px-6 py-3 font-bold text-ink shadow-sm transition hover:-translate-y-px hover:border-burgundy hover:shadow-md">
-            Support us
-          </Link>
-        </div>
+      {/* Small welcome band: just the logo and title, so the next show's
+          Get tickets button sits near the top of the page (user, 2026-11-30). */}
+      <section className="flex items-center justify-center gap-4 rounded-sm border border-edge bg-gradient-to-b from-white to-[#ddeefa] px-4 py-3 text-center">
+        <Image src={logo} alt="Diatonics logo" width={56} height={56} priority />
+        <h1 className="font-display text-2xl font-black sm:text-3xl">Diatonics A Cappella</h1>
       </section>
 
       {/* The next show, big, with a Buy button (spec §12). */}
       {next && (
-        <section id="shows" className="mt-8 flex scroll-mt-4 flex-col overflow-hidden rounded-sm border border-edge bg-panel shadow-sm sm:flex-row" aria-label="Next show">
+        <section id="shows" className="mt-4 flex scroll-mt-4 flex-col overflow-hidden rounded-sm border border-edge bg-panel shadow-sm sm:flex-row" aria-label="Next show">
           <EventThumb imagePath={next.image_path} className="h-48 w-full sm:h-auto sm:min-h-64 sm:w-64" />
           {/* Text on the left, button on the right, so the tile is balanced edge to edge.
               Stacks (text, then button) on narrower screens. */}
