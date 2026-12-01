@@ -29,7 +29,7 @@ function ShowPicker({ events }: { events: Ev[] }) {
 }
 
 /**
- * Door sign-in: your own username + PIN (volunteers and e-board). If you're
+ * Door sign-in: the door PIN alone (any door-capable PIN works). If you're
  * already logged in to admin, one button: "Scan as Rachel".
  */
 export function DoorLogin({ events, adminName }: { events: Ev[]; adminName: string | null }) {
@@ -49,22 +49,12 @@ export function DoorLogin({ events, adminName }: { events: Ev[]; adminName: stri
         {adminName && <p className="text-center text-sm text-muted">Or sign in as someone else:</p>}
         <ShowPicker events={events} />
         <label className="block">
-          <span className="mb-1 block font-semibold">Username</span>
-          <input
-            name="username"
-            required
-            maxLength={40}
-            autoComplete="username"
-            autoCapitalize="none"
-            autoCorrect="off"
-            spellCheck={false}
-            placeholder="e.g. rchen"
-            className={INPUT}
-          />
+          <span className="mb-1 block font-semibold">Your name</span>
+          <input name="name" required maxLength={40} autoComplete="name" placeholder="So we know who scanned" className={INPUT} />
         </label>
         <label className="block">
-          <span className="mb-1 block font-semibold">PIN</span>
-          <input name="pin" type="password" required inputMode="numeric" pattern="\d{4,8}" maxLength={8} autoComplete="current-password" className={INPUT} />
+          <span className="mb-1 block font-semibold">Door PIN</span>
+          <input name="pin" type="password" required inputMode="numeric" pattern="\d{4,8}" maxLength={8} autoComplete="off" className={INPUT} />
         </label>
         {state.error && <p className="rounded-sm bg-red-600 p-3 font-semibold text-white" role="alert">{state.error}</p>}
         <button disabled={pending} className={BIG_BUTTON}>

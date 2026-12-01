@@ -16,7 +16,7 @@ const TOPICS: HelpTopic[] = [
         <li>
           Open <strong>/door</strong> on this site. Add it to your home screen (iPhone: Share → Add to Home Screen) so it opens like an app.
         </li>
-        <li>Sign in with your <strong>username</strong> (like <span className="font-mono">rchen</span>) and <strong>PIN</strong>, and pick the show.</li>
+        <li>Type <strong>your name</strong> (anything, so we know who scanned) and the <strong>door PIN</strong> (ask the group leader), and pick the show.</li>
         <li>Allow the camera when your phone asks.</li>
         <li>
           <strong>While you still have signal</strong>, wait until the top says <strong>&ldquo;Ready offline: … tickets loaded&rdquo;</strong>. Now it keeps working
@@ -105,7 +105,7 @@ const TOPICS: HelpTopic[] = [
           reopen the app.
         </li>
         <li>
-          <strong>Signed out?</strong> Sign in again with your username and PIN (you need signal for that).
+          <strong>Signed out?</strong> Sign in again with your name and the door PIN (you need signal for that).
         </li>
         <li>
           <strong>Scanned someone by mistake?</strong> Only an e-board member can undo a check-in, from admin. Tell the group leader.

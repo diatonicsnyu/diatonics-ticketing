@@ -89,7 +89,7 @@ const TOPICS: HelpTopic[] = [
       <>
         <p>
           Press <strong>📷 Door scanner</strong> at the top of admin. Since you&apos;re logged in to admin, just pick the show and press <strong>Scan as [your name]</strong>.
-          Door volunteers sign in at the same page with their own username and PIN.
+          Door volunteers sign in with any name plus the shared door PIN (the <span className="font-mono">door</span> login in Settings). Your own PIN works there too.
         </p>
         <p>
           The door scanner has its own guide (the <strong>?</strong> button inside it, and the page below). Only an admin can undo a check-in (see Buyers and orders).

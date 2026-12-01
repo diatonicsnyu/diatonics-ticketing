@@ -5,8 +5,7 @@ import { redirect } from "next/navigation";
 import { adminDb } from "@/lib/supabase/clients";
 import { endDoorSession, listDoorEvents, startDoorSession } from "@/lib/door";
 import { getAdminSession } from "@/lib/auth";
-import { verifyPin } from "@/lib/pin";
-import { CAN_DOOR, canSignIn, findByUsername, getLoginMember, normalizeUsername, shortName } from "@/lib/logins";
+import { CAN_DOOR, canSignIn, findDoorLoginByPin, getLoginMember, shortName } from "@/lib/logins";
 
 export type DoorLoginState = { error?: string };
 
@@ -17,21 +16,19 @@ const PER_IP_MINUTES = 15;
 const GLOBAL_LIMIT = 30;
 const GLOBAL_MINUTES = 60;
 
-// See the admin login: a wrong username takes as long as a wrong PIN.
-const DUMMY_HASH = "pbkdf2$100000$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-
 async function clientIp(): Promise<string> {
   const h = await headers();
   return h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || "unknown";
 }
 
-/** Door sign-in: pick the show, then your own username + PIN (volunteers and e-board). */
+/** Door sign-in: pick the show, then type the door PIN (no username since 2026-11-30). */
 export async function doorLogin(_prev: DoorLoginState, formData: FormData): Promise<DoorLoginState> {
   const eventId = String(formData.get("event_id") ?? "");
-  const typed = normalizeUsername(String(formData.get("username") ?? "")).slice(0, 40);
+  // Free-text name (user, 2026-11-30): labels this phone's scans ("scanned by Sam").
+  const name = String(formData.get("name") ?? "").replace(/\s+/g, " ").trim().slice(0, 40);
   const pin = String(formData.get("pin") ?? "").trim();
-  if (!typed) return { error: "Type your username (like rchen)." };
-  if (!/^\d{4,8}$/.test(pin)) return { error: "Your PIN is 6 digits." };
+  if (!name) return { error: "Type your name, so we know who scanned." };
+  if (!/^\d{4,8}$/.test(pin)) return { error: "The door PIN is 6 digits." };
 
   const db = adminDb();
   const ip = await clientIp();
@@ -52,17 +49,15 @@ export async function doorLogin(_prev: DoorLoginState, formData: FormData): Prom
 
   let member;
   try {
-    member = await findByUsername(typed);
+    member = await findDoorLoginByPin(pin);
   } catch (err) {
     console.error("door login lookup failed:", err);
     return { error: "Door logins aren't set up yet. Ask the group leader." };
   }
-  const pinOk = await verifyPin(pin, member?.pin_hash ?? DUMMY_HASH);
-  const ok = canSignIn(member, CAN_DOOR) && pinOk;
-  await db.from("door_logins").insert({ event_id: event.id, ip, name_typed: member?.name ?? "", username_typed: typed, member_id: member?.id ?? null, success: ok });
-  if (!canSignIn(member, CAN_DOOR) || !pinOk) return { error: "Wrong username or PIN. Check with the group leader." };
+  await db.from("door_logins").insert({ event_id: event.id, ip, name_typed: name, username_typed: member?.username ?? "", member_id: member?.id ?? null, success: !!member });
+  if (!member) return { error: "Wrong PIN. Check with the group leader." };
 
-  await startDoorSession(event, member, shortName(member.name));
+  await startDoorSession(event, member, name);
   redirect("/door");
 }
 

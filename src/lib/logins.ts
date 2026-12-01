@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash, randomInt } from "node:crypto";
 import { adminDb } from "@/lib/supabase/clients";
+import { verifyPin } from "@/lib/pin";
 
 /*
  * Personal logins (2026-11-22, supabase/migrations/0013_personal_logins.sql).
@@ -73,6 +74,26 @@ export async function getLoginMember(id: string): Promise<LoginMember | null> {
   const { data, error } = await adminDb().from("eboard_members").select("id, name, role, active, username, pin_hash").eq("id", id).maybeSingle();
   if (error) throw error;
   return data as LoginMember | null;
+}
+
+/**
+ * Door sign-in by PIN alone (user, 2026-11-30: no usernames at the door, so
+ * volunteers don't each need adding). Checks the PIN against everyone who can
+ * use the door; the shared `door` login wins if two people share a PIN.
+ * Every hash is checked, so a right PIN takes as long as a wrong one.
+ */
+export async function findDoorLoginByPin(pin: string): Promise<(LoginMember & { pin_hash: string }) | null> {
+  const { data, error } = await adminDb()
+    .from("eboard_members")
+    .select("id, name, role, active, username, pin_hash")
+    .eq("active", true)
+    .in("role", CAN_DOOR)
+    .not("pin_hash", "is", null);
+  if (error) throw error;
+  const people = (data ?? []) as LoginMember[];
+  const ok = await Promise.all(people.map((m) => verifyPin(pin, m.pin_hash!)));
+  const matches = people.filter((m, i) => ok[i] && canSignIn(m, CAN_DOOR));
+  return (matches.find((m) => m.username === "door") ?? matches[0] ?? null) as (LoginMember & { pin_hash: string }) | null;
 }
 
 /** Can this person sign in to admin (or the door) right now? */

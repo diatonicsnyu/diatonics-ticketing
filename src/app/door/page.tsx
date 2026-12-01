@@ -11,7 +11,7 @@ import { DoorLogin } from "./DoorLogin";
 
 export const dynamic = "force-dynamic";
 
-/** Door app (spec §3.7): sign in with your own username + PIN, pick the show, then scan. */
+/** Door app (spec §3.7): sign in with the door PIN, pick the show, then scan. */
 export default async function DoorPage() {
   if (isDemo()) notFound(); // the demo scanner is at /demo/door
 
