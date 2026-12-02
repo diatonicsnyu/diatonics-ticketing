@@ -104,7 +104,7 @@ export function BuyForm({
       <Step n={2} title="Add a donation" note="optional" open={open} reached={reached}
         summary={reached > 2 || open !== 2 ? donationSummary : undefined} onOpen={setOpen}>
         <p className="mb-3 text-sm text-muted">Helps cover venues and competitions. Totally up to you.</p>
-        <DonationPicker presets={ADDON_DONATION_PRESETS_CENTS} compact choice={donation.choice} custom={donation.custom}
+        <DonationPicker presets={ADDON_DONATION_PRESETS_CENTS} compact zeroOption choice={donation.choice} custom={donation.custom}
           onChange={(choice, custom) => setDonation({ choice, custom })} />
         {/* Continue + a small opt-in recognition checkbox on one row (spec D12). It's always
             there (greyed out with no donation), so nothing jumps around when an amount is picked.

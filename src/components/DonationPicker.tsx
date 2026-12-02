@@ -6,7 +6,7 @@ import { DONATION_PRESETS_CENTS } from "@/lib/order";
 /**
  * $5 / $10 / $25 / Custom chips (spec D10). Used on the Donate page and as
  * the optional add-on at ticket checkout. Sends form fields:
- *   donation        = "none" | "500" | "1000" | "2500" | "custom"
+ *   donation        = "none" (the $0 chip) | "200" | "500" | "1000" | "2500" | "custom"
  *   donation_custom = dollars typed in, when "custom"
  */
 export function DonationPicker({
@@ -15,6 +15,7 @@ export function DonationPicker({
   onChange,
   presets = DONATION_PRESETS_CENTS,
   compact = false,
+  zeroOption = false,
 }: {
   choice: string;
   custom: string;
@@ -23,9 +24,11 @@ export function DonationPicker({
   presets?: number[];
   /** Smaller chips, for the optional add-on at ticket checkout. */
   compact?: boolean;
+  /** Adds a "$0" chip first (value "none") for the ticket add-on. $2 stays picked by default there. */
+  zeroOption?: boolean;
 }) {
-  // No "No thanks" chip: at ticket checkout nothing is picked by default, and Custom $0 means no donation.
   const options = [
+    ...(zeroOption ? [{ value: "none", label: "$0" }] : []),
     ...presets.map((c) => ({ value: String(c), label: formatCents(c).replace(".00", "") })),
     { value: "custom", label: "Custom" },
   ];

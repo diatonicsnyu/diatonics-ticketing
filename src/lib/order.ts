@@ -6,7 +6,7 @@ import { SERVICE_FEE_CENTS } from "@/lib/money";
 
 export const MAX_TICKETS_PER_ORDER = 10; // spec D5
 export const DONATION_PRESETS_CENTS = [500, 1000, 2500]; // spec D10 (standalone Donate page)
-/** Add-on at ticket checkout: adds a small $2 option (user's request). No "No thanks" chip; tap again to remove. */
+/** Add-on at ticket checkout: adds a small $2 option (user's request). The picker also shows a $0 chip ("none"); $2 is picked by default. */
 export const ADDON_DONATION_PRESETS_CENTS = [200, ...DONATION_PRESETS_CENTS];
 export const MAX_DONATION_CENTS = 100_000; // $1,000 sanity cap for a typo like "5000"
 
@@ -52,7 +52,7 @@ export function parseDonation(choice: string, custom: string): number | null {
   if (cleaned === "") return 0; // Custom picked but left blank = no donation
   if (!/^\d+(\.\d{1,2})?$/.test(cleaned)) return null;
   const cents = Math.round(Number(cleaned) * 100);
-  if (cents === 0) return 0; // custom $0 = no donation (the add-on has no "No thanks" chip)
+  if (cents === 0) return 0; // custom $0 = no donation (same as the add-on's $0 chip, "none")
   if (cents < 100 || cents > MAX_DONATION_CENTS) return null; // otherwise $1 minimum
   return cents;
 }

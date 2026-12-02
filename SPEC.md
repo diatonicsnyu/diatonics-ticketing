@@ -18,7 +18,7 @@ _Status: draft · Started 2026-11-15 · Last updated 2026-11-21_
 | D7 | **Online sales stay open until 30 minutes after show start** (e.g. 7:30pm for a 7pm show). Configurable per event. |
 | D8 | **No refunds.** The only exception is a cancelled show (D20). |
 | D9 | **Donations:** optional add-on at checkout **and** a standalone donate button that's always on the site, even when no event is listed. |
-| D10 | **Donation amounts:** Donate page: $5 / $10 / $25 + custom. **Ticket checkout add-on: $2 / $5 / $10 / $25 + custom** (your request). The add-on has no "No thanks" button: **$2 is picked by default**, and a custom amount of $0 (or blank) means no donation. Otherwise custom is $1–$1,000. |
+| D10 | **Donation amounts:** Donate page: $5 / $10 / $25 + custom. **Ticket checkout add-on: $0 / $2 / $5 / $10 / $25 + custom** (your request; the $0 button was added 2026-12-02 so people don't feel stuck donating). **$2 is still picked by default**, so skipping the donation takes a click on $0. A custom amount of $0 (or blank) also means no donation. Otherwise custom is $1–$1,000. |
 | D11 | **The group absorbs Stripe fees on donations** (the donor pays exactly what they pick). |
 | D12 | **Donor recognition:** opt-in, with a "name to display" field. |
 
@@ -333,7 +333,7 @@ Your answer: no preference. **[assumed]** The next show is big at the top (flyer
 - **"Tickets" heading** is extra large (bigger than the other section headings).
 - **Buying happens in 3 fold-open steps (your request)**, each in its own box:
   1. **Tickets**: one box per ticket type, with a large name, the all-in price and big − / + buttons. A **Continue** button opens step 2.
-  2. **Add a donation (optional)**: closed until step 1 is done, so it never looks bigger than the ticket part. Smaller amount buttons ($2 / $5 / $10 / $25 / Custom; Custom $0 = no donation). **$2 is picked by default** (your request; it shows in the step summary and as its own line in the total). Next to the Continue button is a small **"Thank me by name on our supporters list"** checkbox (greyed out when there is no donation, so nothing moves around); it uses their first + last name from step 3, with no separate box (D12). The button always says **Continue** (never "Skip").
+  2. **Add a donation (optional)**: closed until step 1 is done, so it never looks bigger than the ticket part. Smaller amount buttons ($0 / $2 / $5 / $10 / $25 / Custom; $0 or Custom $0 = no donation). **$2 is picked by default** (your request; it shows in the step summary and as its own line in the total). Next to the Continue button is a small **"Thank me by name on our supporters list"** checkbox (greyed out when there is no donation, so nothing moves around); it uses their first + last name from step 3, with no separate box (D12). The button always says **Continue** (never "Skip").
   3. **Your info**: name, email, phone, the order total, the no-refunds line, and the "Continue to payment" button.
   - A finished step folds up and shows a one-line summary ("2 × General · $11.00", "No donation"); tap it to reopen and change it.
 - **"No refunds. All sales final."** is small, regular weight and gray (your request: not bold, not big), but always shown before payment (D8).
