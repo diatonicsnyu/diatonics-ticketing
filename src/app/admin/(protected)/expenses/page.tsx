@@ -17,7 +17,8 @@ type Person = { id: string; name: string; role: EboardMember["role"] };
 /**
  * Expense log (SPEC D33, §13), three panels:
  *  left   = a button per person (click to see only theirs)
- *  middle = the full log, newest on top, like a notification feed
+ *  middle = Add expense / Add reimbursement buttons (user, 2026-12-07: easier
+ *           to find), then the full log, newest on top, like a notification feed
  *  right  = add an expense / reimbursement, and Settings
  */
 export default async function ExpenseLogPage(props: PageProps<"/admin/expenses">) {
@@ -88,7 +89,7 @@ export default async function ExpenseLogPage(props: PageProps<"/admin/expenses">
                   href={`/admin/expenses?member=${b.member.id}`}
                   on={filterId === b.member.id}
                   title={b.member.name}
-                  tag={!b.member.active ? "removed" : b.member.role === "spender" ? "spender" : undefined}
+                  tag={!b.member.active ? "removed" : b.member.role === "spender" ? "spender" : b.member.role === "admin" ? "admin" : undefined}
                   sub={b.owed_cents > 0 ? `Owed ${formatCents(b.owed_cents)}` : b.owed_cents < 0 ? `Overpaid ${formatCents(-b.owed_cents)}` : "All square"}
                   owed={b.owed_cents > 0}
                 />
@@ -108,8 +109,11 @@ export default async function ExpenseLogPage(props: PageProps<"/admin/expenses">
               </p>
             )}
           </div>
+          <div className="mt-3">
+            <AddEntry action={addEntry} myId={me.memberId} people={people} categories={EXPENSE_CATEGORIES} side />
+          </div>
           {shown.length === 0 ? (
-            <p className={`${panel} mt-3 p-6 text-center text-muted`}>{filterName ? `Nothing for ${filterName} yet.` : "Nothing in the log yet. Add the first expense on the right."}</p>
+            <p className={`${panel} mt-3 p-6 text-center text-muted`}>{filterName ? `Nothing for ${filterName} yet.` : "Nothing in the log yet. Add the first expense above."}</p>
           ) : (
             <ul className="mt-3 space-y-2">
               {shown.map((e) => (

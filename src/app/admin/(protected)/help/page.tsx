@@ -174,6 +174,7 @@ const TOPICS: HelpTopic[] = [
       <>
         <ul>
           <li><strong>E-board</strong>: admin, the door scanner and the expense log.</li>
+          <li><strong>Admins</strong>: not on e-board, but the same access as e-board.</li>
           <li><strong>Door volunteers</strong>: the door scanner only. They can&apos;t see money or emails.</li>
           <li><strong>Spenders</strong>: club members who spend money for the group. They&apos;re on the expense log, with no login.</li>
         </ul>

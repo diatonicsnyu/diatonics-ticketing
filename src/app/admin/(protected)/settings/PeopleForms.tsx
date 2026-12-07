@@ -6,10 +6,11 @@ import { btnPrimary, btnSm } from "@/lib/ui";
 
 type FormAction = (prev: PeopleState, formData: FormData) => Promise<PeopleState>;
 type ButtonAction = (prev: PeopleState) => Promise<PeopleState>;
-type Role = "eboard" | "volunteer" | "spender";
+type Role = "eboard" | "admin" | "volunteer" | "spender";
 
 const ROLE_INFO: { value: Role; title: string; text: string }[] = [
   { value: "eboard", title: "E-board", text: "Admin, the door app and the expense log." },
+  { value: "admin", title: "Admin (not e-board)", text: "Same access as e-board: admin, the door app and the expense log." },
   { value: "volunteer", title: "Door volunteer", text: "The door app only. Can't see money or emails." },
   { value: "spender", title: "Spender", text: "A club member who spends money for the group. Expense log only; no login." },
 ];

@@ -17,7 +17,7 @@ export type EboardMember = {
   active: boolean;
   sort_order: number;
   /** eboard = admin + door + log; spender = log only; volunteer = door only (0012, 0013). */
-  role: "eboard" | "spender" | "volunteer";
+  role: "eboard" | "admin" | "spender" | "volunteer";
 };
 
 export type LedgerKind = "expense" | "reimbursement";

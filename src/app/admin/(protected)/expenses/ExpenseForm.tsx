@@ -6,14 +6,15 @@ import { EXPENSE_BADGE, EXPENSE_FEED, REIMBURSE_BADGE, REIMBURSE_FEED } from "@/
 import { btn, btnPrimary, btnSm } from "@/lib/ui";
 
 type Action = (prev: EntryFormState, formData: FormData) => Promise<EntryFormState>;
-type Person = { id: string; name: string; role: "eboard" | "spender" | "volunteer" };
+type Person = { id: string; name: string; role: "eboard" | "admin" | "spender" | "volunteer" };
 
 const input = "w-full rounded-sm border border-edge bg-white px-3 py-2.5 text-ink";
 const label = "mb-1 block text-sm font-semibold";
 
-/** Pick list with e-board and spenders in separate groups. */
+/** Pick list with e-board, other admins and spenders in separate groups. */
 function PersonOptions({ people }: { people: Person[] }) {
   const eboard = people.filter((p) => p.role === "eboard");
+  const admins = people.filter((p) => p.role === "admin");
   const spenders = people.filter((p) => p.role === "spender");
   return (
     <>
@@ -22,6 +23,13 @@ function PersonOptions({ people }: { people: Person[] }) {
           <option key={m.id} value={m.id}>{m.name}</option>
         ))}
       </optgroup>
+      {admins.length > 0 && (
+        <optgroup label="Admins">
+          {admins.map((m) => (
+            <option key={m.id} value={m.id}>{m.name}</option>
+          ))}
+        </optgroup>
+      )}
       {spenders.length > 0 && (
         <optgroup label="Spenders">
           {spenders.map((m) => (
@@ -43,6 +51,7 @@ export function AddEntry({
   people,
   categories,
   start,
+  side = false,
 }: {
   action: Action;
   myId: string;
@@ -50,6 +59,8 @@ export function AddEntry({
   categories: readonly string[];
   /** Open with this form showing (from the dashboard's "+ Expense"). */
   start?: "expense" | "reimbursement";
+  /** The copy at the top of the activity log: the two buttons side by side. */
+  side?: boolean;
 }) {
   const [picked, setPicked] = useState<"expense" | "reimbursement" | null>(start ?? null);
   const [state, formAction, pending] = useActionState(action, {});
@@ -89,8 +100,10 @@ export function AddEntry({
 
   return (
     <div className="space-y-3">
-      {choice("expense", "Add expense", "Someone spent their own money on the group")}
-      {choice("reimbursement", "Add reimbursement", "Money was sent back to someone")}
+      <div className={side ? "grid gap-3 sm:grid-cols-2" : "space-y-3"}>
+        {choice("expense", "Add expense", "Someone spent their own money on the group")}
+        {choice("reimbursement", "Add reimbursement", "Money was sent back to someone")}
+      </div>
 
       {savedSinceOpen && !kind && (
         <p className="rounded-sm border border-[#23864a] bg-[#e9f6ee] p-3 font-semibold" role="status">Added to the log.</p>

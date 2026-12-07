@@ -57,6 +57,7 @@ These notes come from the planning chat where SPEC.md was written. The user alre
 - **E-board expense log** (SPEC D33) at `/admin/expenses`, **Venmo-style since 2026-11-21**: Expense / Reimbursement buttons, name from the login, one shared red/green log, optional "I got it", per-person balances. Table `ledger_entries` (`supabase/migrations/0005_ledger.sql`, which copies over the old `expenses` rows). Only people logged into admin see it. E-board names are real ones the user gave; don't invent others.
 - **Dashboard** (`/admin`) and **buyer list** (`/admin/buyers` + CSV at `/admin/buyers/csv`) for every admin (SPEC D19), built 2026-11-21. Money only counts **paid** orders.
 - No Apple/Google Wallet passes, no merch, no reserved seating.
+- **Admin UI round 3 (2026-12-07, user):** the top admin menu is plain text spread evenly across its own row (shop-style: burgundy on hover, current page burgundy with an underline bar), NOT button boxes; the user found the boxed tabs ugly. Everything else in admin keeps the button look. The expense log also has Add expense / Add reimbursement at the top of the middle feed (as well as the right panel). New role **`admin`** ("Admin (not e-board)" in Settings): same access as e-board (admin, door, expense log) for people who aren't on e-board; needs `supabase/migrations/0014_admin_role.sql` run.
 
 ### Branding
 - Logo: `assets/diatonics-logo.png` (black circle, cream serif "DIATONICS", blue soundwave, eighth note).

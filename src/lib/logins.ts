@@ -13,12 +13,12 @@ import { verifyPin } from "@/lib/pin";
  * Only a salted hash of each PIN is stored (lib/pin.ts).
  */
 
-export type Role = "eboard" | "spender" | "volunteer";
+export type Role = "eboard" | "admin" | "spender" | "volunteer";
 export type LoginMember = { id: string; name: string; role: Role; active: boolean; username: string | null; pin_hash: string | null };
 
 /** Who can sign in where. */
-export const CAN_ADMIN: Role[] = ["eboard"];
-export const CAN_DOOR: Role[] = ["eboard", "volunteer"];
+export const CAN_ADMIN: Role[] = ["eboard", "admin"];
+export const CAN_DOOR: Role[] = ["eboard", "admin", "volunteer"];
 
 /** "Rachel Chen" -> "rchen"; "Mary Ann de la Cruz" -> "mcruz". Letters only, lower case. */
 export function baseUsername(name: string): string {

@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/auth";
 import { adminDb } from "@/lib/supabase/clients";
 import { isDemo } from "@/lib/demo";
 import { hashPin } from "@/lib/pin";
-import { CAN_DOOR, newPin, uniqueUsername, type Role } from "@/lib/logins";
+import { CAN_ADMIN, CAN_DOOR, newPin, uniqueUsername, type Role } from "@/lib/logins";
 
 /*
  * Settings → People & logins. Every action checks the admin login itself.
@@ -16,7 +16,7 @@ import { CAN_DOOR, newPin, uniqueUsername, type Role } from "@/lib/logins";
 export type NewLogin = { name: string; username: string; pin: string };
 export type PeopleState = { error?: string; ok?: string; login?: NewLogin };
 
-const ROLES: Role[] = ["eboard", "volunteer", "spender"];
+const ROLES: Role[] = ["eboard", "admin", "volunteer", "spender"];
 const needsLogin = (r: Role) => CAN_DOOR.includes(r); // e-board and volunteers sign in
 
 function refresh() {
@@ -39,7 +39,7 @@ async function issueLogin(id: string, name: string, currentUsername: string | nu
 }
 
 function roleLabel(r: Role) {
-  return r === "eboard" ? "e-board" : r === "volunteer" ? "a door volunteer" : "a spender";
+  return r === "eboard" ? "e-board" : r === "admin" ? "an admin" : r === "volunteer" ? "a door volunteer" : "a spender";
 }
 
 const SETUP = "Run supabase/migrations/0013_personal_logins.sql in Supabase first.";
@@ -95,7 +95,7 @@ export async function resetPin(id: string, _prev: PeopleState): Promise<PeopleSt
   if (isDemo()) return { error: "Demo preview: saving is off." };
   const { data: m, error } = await adminDb().from("eboard_members").select("id, name, role, active, username").eq("id", id).maybeSingle();
   if (error) return { error: isSetupError(error) ? SETUP : error.message };
-  if (!m || !m.active || !needsLogin(m.role as Role)) return { error: "Only e-board and door volunteers have logins." };
+  if (!m || !m.active || !needsLogin(m.role as Role)) return { error: "Only e-board, admins and door volunteers have logins." };
   try {
     const login = await issueLogin(m.id as string, m.name as string, (m.username as string | null) ?? null);
     refresh();
@@ -105,13 +105,13 @@ export async function resetPin(id: string, _prev: PeopleState): Promise<PeopleSt
   }
 }
 
-/** Switch someone between e-board, door volunteer and spender. */
+/** Switch someone between e-board, admin, door volunteer and spender. */
 export async function setRole(id: string, _prev: PeopleState, formData: FormData): Promise<PeopleState> {
   const me = await requireAdmin();
   if (isDemo()) return { error: "Demo preview: saving is off." };
   const role = String(formData.get("role") ?? "") as Role;
   if (!ROLES.includes(role)) return { error: "Pick a role." };
-  if (id === me.memberId && role !== "eboard") return { error: "You can't take away your own admin access." };
+  if (id === me.memberId && !CAN_ADMIN.includes(role)) return { error: "You can't take away your own admin access." };
   const db = adminDb();
   const { data: m, error } = await db.from("eboard_members").select("id, name, username, pin_hash").eq("id", id).maybeSingle();
   if (error || !m) return { error: error ? (isSetupError(error) ? SETUP : error.message) : "That person isn't on the list." };

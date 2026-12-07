@@ -26,13 +26,10 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       )}
       <header className="border-b border-edge bg-panel">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-8">
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/admin" className="flex items-center gap-2" aria-label="Admin dashboard">
-              <Image src={logo} alt="" width={36} height={36} />
-              <span className="font-display hidden font-bold sm:inline">Diatonics Admin</span>
-            </Link>
-            <AdminNav />
-          </div>
+          <Link href="/admin" className="flex items-center gap-2 no-underline" aria-label="Admin dashboard">
+            <Image src={logo} alt="" width={36} height={36} />
+            <span className="font-display hidden font-bold text-ink sm:inline">Diatonics Admin</span>
+          </Link>
           <div className="flex items-center gap-2 text-sm text-muted">
             <span className="hidden md:inline">Logged in as {user.name}</span>
             <Link href="/door" className={btnSm}>📷 Door scanner</Link>
@@ -41,6 +38,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
               <button className={btnSm}>Log out</button>
             </form>
           </div>
+        </div>
+        <div className="border-t border-line px-4 lg:px-8">
+          <AdminNav />
         </div>
       </header>
       <main className="w-full flex-1 px-4 py-6 lg:px-8">{children}</main>

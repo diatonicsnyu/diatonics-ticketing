@@ -10,7 +10,7 @@ import { AddPersonForm, PersonControls } from "./PeopleForms";
 export const metadata = { title: "Admin · Settings" };
 export const dynamic = "force-dynamic";
 
-type Person = { id: string; name: string; role: "eboard" | "volunteer" | "spender"; active: boolean; username: string | null; has_pin: boolean };
+type Person = { id: string; name: string; role: "eboard" | "admin" | "volunteer" | "spender"; active: boolean; username: string | null; has_pin: boolean };
 
 async function loadPeople(): Promise<Person[] | "setup_needed"> {
   if (isDemo()) return [];
@@ -48,7 +48,10 @@ export default async function SettingsPage() {
         </p>
       ) : (
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_22rem]">
-          <Group title="E-board" note="Admin, the door app and the expense log." people={people.filter((p) => p.role === "eboard")} me={me.memberId} />
+          <div className="space-y-6">
+            <Group title="E-board" note="Admin, the door app and the expense log." people={people.filter((p) => p.role === "eboard")} me={me.memberId} />
+            <Group title="Admins" note="Not on e-board, but the same access: admin, the door app and the expense log." people={people.filter((p) => p.role === "admin")} me={me.memberId} />
+          </div>
           <div className="space-y-6">
             <Group title="Door volunteers" note="The door app only. They can't see money or emails." people={people.filter((p) => p.role === "volunteer")} me={me.memberId} />
             <Group title="Spenders" note="Club members who spend money for the group. On the expense log only; no login." people={people.filter((p) => p.role === "spender")} me={me.memberId} />

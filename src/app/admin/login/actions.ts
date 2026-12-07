@@ -88,7 +88,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   }
   if (!ok) {
     // A volunteer or spender with the right PIN: say why, instead of "wrong".
-    if (member && pinOk && member.active && member.role !== "eboard") {
+    if (member && pinOk && member.active && !CAN_ADMIN.includes(member.role)) {
       return { error: member.role === "volunteer" ? "Your login is for the door app only (at /door)." : "Your name is on the expense log, but you don't have an admin login." };
     }
     return { error: "Wrong username or PIN." };
