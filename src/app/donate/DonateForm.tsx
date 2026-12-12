@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useState } from "react";
 import { DonationPicker, donationPreviewCents } from "@/components/DonationPicker";
 import { BuyerFields } from "@/components/BuyerFields";
+import { SecurePayNote } from "@/components/SecurePayNote";
 import { formatCents } from "@/lib/money";
 import { startDonationCheckout, type CheckoutState } from "@/app/checkout/actions";
 
@@ -52,6 +53,7 @@ export function DonateForm() {
         className="font-display w-full rounded-sm bg-burgundy px-6 py-4 text-lg font-bold text-white hover:bg-burgundy-bright disabled:opacity-60">
         {pending ? "One moment…" : `Donate ${amount ? formatCents(amount) : ""}`}
       </button>
+      <SecurePayNote className="-mt-3" />
     </form>
   );
 }

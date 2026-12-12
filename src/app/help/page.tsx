@@ -123,7 +123,11 @@ const TOPICS: HelpTopic[] = [
         <p>
           Payments are handled by Stripe, a secure payment company. <strong>We never see or store your card details.</strong>
         </p>
-        <p>We keep your name, email and (if you give it) phone number so we can send your tickets and contact you about the show.</p>
+        <ul>
+          <li>When you press &ldquo;Continue to payment&rdquo;, you go to Stripe&apos;s own checkout page (the address starts with <strong>checkout.stripe.com</strong>). That&apos;s where you enter your card, Apple Pay, Google Pay or Cash App Pay.</li>
+          <li>Stripe is the same payment company many online shops, apartment buildings and universities use, and it meets the card industry&apos;s top security standard (PCI DSS Level 1).</li>
+          <li>Our site only hears back from Stripe that the payment went through, then sends your tickets. Your card number never touches our site.</li>        </ul>
+        <p>We keep your name, email and (if you give it) phone number so we can send your tickets and contact you about the show. We never sell or share them.</p>
       </>
     ),
   },

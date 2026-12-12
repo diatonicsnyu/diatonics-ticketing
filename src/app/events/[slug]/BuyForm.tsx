@@ -5,6 +5,7 @@ import { allInCents, allInLabel, formatCents, SERVICE_FEE_CENTS } from "@/lib/mo
 import { ADDON_DONATION_PRESETS_CENTS, MAX_TICKETS_PER_ORDER } from "@/lib/order";
 import { DonationPicker, donationPreviewCents } from "@/components/DonationPicker";
 import { BuyerFields } from "@/components/BuyerFields";
+import { SecurePayNote } from "@/components/SecurePayNote";
 import type { CheckoutState } from "@/app/checkout/actions";
 
 type Type = { id: string; name: string; price_cents: number; quantity_limit: number | null };
@@ -151,6 +152,7 @@ export function BuyForm({
             {pending ? "One moment…" : `Continue to payment · ${formatCents(total)}`}
           </button>
         )}
+        <SecurePayNote className="mt-3" />
       </Step>
     </form>
   );
