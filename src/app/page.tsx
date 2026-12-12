@@ -36,14 +36,14 @@ export default async function HomePage() {
     <SiteChrome>
       {/* Small welcome band: just the logo and title, so the next show's
           Get tickets button sits near the top of the page (user, 2026-11-30). */}
-      <section className="flex items-center justify-center gap-4 rounded-sm border border-edge bg-gradient-to-b from-white to-[#ddeefa] px-4 py-3 text-center">
+      <section className="flex items-center gap-4">
         <Image src={logo} alt="Diatonics logo" width={56} height={56} priority />
         <h1 className="font-display text-2xl font-black sm:text-3xl">Diatonics A Cappella</h1>
       </section>
 
       {/* The next show, big, with a Buy button (spec §12). */}
       {next && (
-        <section id="shows" className="mt-4 flex scroll-mt-4 flex-col overflow-hidden rounded-sm border border-edge bg-panel shadow-sm sm:flex-row" aria-label="Next show">
+        <section id="shows" className="mt-6 flex scroll-mt-4 flex-col overflow-hidden rounded-sm border border-edge bg-panel shadow-sm sm:flex-row" aria-label="Next show">
           <EventThumb imagePath={next.image_path} className="h-48 w-full sm:h-auto sm:min-h-64 sm:w-64" />
           {/* Text on the left, button on the right, so the tile is balanced edge to edge.
               Stacks (text, then button) on narrower screens. */}
@@ -56,7 +56,7 @@ export default async function HomePage() {
             </div>
             {salesOpen(next) ? (
               <Link href={`/events/${next.slug}`}
-                className="font-display shrink-0 self-start whitespace-nowrap rounded-sm bg-burgundy px-8 py-4 text-lg font-bold text-white hover:bg-burgundy-bright lg:self-center">
+                className="shrink-0 self-start whitespace-nowrap rounded-sm bg-burgundy px-8 py-4 text-lg font-bold text-white hover:bg-burgundy-bright lg:self-center">
                 Get tickets{Number.isFinite(nextCheapest) && ` · ${formatCents(allInCents(nextCheapest))}`}
               </Link>
             ) : (
@@ -100,28 +100,6 @@ export default async function HomePage() {
         )}
       </section>
 
-      {/* How tickets work: facts the buyer needs, so nobody's surprised at the door */}
-      <section className="mt-12" aria-labelledby="how">
-        <h2 id="how" className="font-display text-2xl font-bold">How tickets work</h2>
-        <ol className="mt-4 grid gap-4 md:grid-cols-3">
-          {[
-            ["1", "Buy online", "Pay by card, Apple Pay, Google Pay or Cash App. The price you see includes the fee."],
-            ["2", "Check your email", "Your tickets arrive right away, each with its own QR code. Lost them? Get them re-sent anytime."],
-            ["3", "Show the QR at the door", "General admission: first come, first served. Each ticket gets one person in."],
-          ].map(([n, title, text]) => (
-            <li key={n} className="flex gap-4 rounded-sm border border-edge bg-panel p-5">
-              <span className="font-display flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-sky text-xl font-black" aria-hidden>
-                {n}
-              </span>
-              <span>
-                <span className="block font-semibold">{title}</span>
-                <span className="mt-1 block text-sm text-muted">{text}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       <section className="mt-12 grid overflow-hidden rounded-sm border border-edge bg-panel md:grid-cols-[1fr_auto]">
         <div className="p-6 sm:p-8">
           <h2 className="font-display text-2xl font-bold">Support the Diatonics</h2>
@@ -129,11 +107,8 @@ export default async function HomePage() {
             We&apos;re independent, so we get no university funding. Everything it takes to put on a show is paid for by the group and its members. Every bit helps us keep singing.
           </p>
         </div>
-        <div className="flex items-center justify-center gap-3 border-t border-line bg-[#fdf3f5] p-6 md:border-l md:border-t-0 md:px-10">
+        <div className="flex items-center justify-center gap-3 border-t border-line bg-cream p-6 md:border-l md:border-t-0 md:px-10">
           <DonateButton />
-          <Link href="/lost-ticket" className="rounded-sm border border-edge bg-white px-4 py-3 text-sm font-semibold shadow-sm transition hover:-translate-y-px hover:border-burgundy hover:shadow-md">
-            Lost your ticket?
-          </Link>
         </div>
       </section>
     </SiteChrome>

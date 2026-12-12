@@ -25,7 +25,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             <span className="font-display text-lg font-bold sm:text-xl">Diatonics</span>
           </Link>
           <div className="flex items-center gap-2">
-            <Link href="/help" className="rounded-sm border border-edge bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition hover:-translate-y-px hover:border-burgundy hover:shadow-md">
+            <Link href="/help" className="px-3 py-2 text-sm font-semibold text-ink hover:text-burgundy hover:underline underline-offset-4">
               Help
             </Link>
             <DonateButton small />
@@ -36,39 +36,43 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
 
       <footer className="border-t border-edge bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-4 py-6 text-sm text-muted">
-          <span className="flex flex-wrap gap-2">
-            <Link href="/lost-ticket" className="rounded-sm border border-edge bg-white px-3 py-1.5 font-semibold text-ink shadow-sm transition hover:border-burgundy">
-              Lost your ticket?
-            </Link>
-            <Link href="/donate" className="rounded-sm border border-edge bg-white px-3 py-1.5 font-semibold text-ink shadow-sm transition hover:border-burgundy">
-              Donate
-            </Link>
-            <Link href="/help" className="rounded-sm border border-edge bg-white px-3 py-1.5 font-semibold text-ink shadow-sm transition hover:border-burgundy">
-              Help
-            </Link>
-            <a href="https://www.instagram.com/nyu.diatonics/" target="_blank" rel="noopener noreferrer"
-              className="rounded-sm border border-edge bg-white px-3 py-1.5 font-semibold text-ink shadow-sm transition hover:border-burgundy">
+        {/* Plain text links, like a normal shop footer (not button boxes). */}
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm text-muted sm:grid-cols-3">
+          <div>
+            <p className="font-semibold text-ink">Diatonics A Cappella</p>
+            <p className="mt-1">An independent a cappella group in New York City.</p>
+          </div>
+          <nav aria-label="Help links" className="flex flex-col gap-1.5">
+            <p className="font-semibold text-ink">Tickets</p>
+            <Link href="/lost-ticket" className={footLink}>Lost your ticket?</Link>
+            <Link href="/help" className={footLink}>Help and FAQ</Link>
+            <Link href="/help#privacy" className={footLink}>Payment and privacy</Link>
+            <Link href="/donate" className={footLink}>Donate</Link>
+          </nav>
+          <div className="flex flex-col gap-1.5">
+            <p className="font-semibold text-ink">Contact</p>
+            <a href="mailto:diatonics.nyu@gmail.com" className={footLink}>diatonics.nyu@gmail.com</a>
+            <a href="https://www.instagram.com/nyu.diatonics/" target="_blank" rel="noopener noreferrer" className={footLink}>
               Instagram @nyu.diatonics
             </a>
-            <a href="mailto:diatonics.nyu@gmail.com"
-              className="rounded-sm border border-edge bg-white px-3 py-1.5 font-semibold text-ink shadow-sm transition hover:border-burgundy">
-              Contact: diatonics.nyu@gmail.com
-            </a>
-          </span>
-          <span>Diatonics A Cappella · New York City</span>
+          </div>
         </div>
+        <p className="border-t border-line px-4 py-3 text-center text-xs text-muted">
+          Payments are processed securely by Stripe. All sales final.
+        </p>
       </footer>
     </>
   );
 }
+
+const footLink = "w-fit hover:text-burgundy hover:underline underline-offset-4";
 
 /** Always-visible Donate button (spec D9). Burgundy fill with white text. */
 export function DonateButton({ small = false }: { small?: boolean }) {
   return (
     <Link
       href="/donate"
-      className={`font-display inline-block rounded-sm bg-burgundy font-bold text-white shadow-sm transition hover:-translate-y-px hover:bg-burgundy-bright hover:shadow-md ${
+      className={`inline-block rounded-sm bg-burgundy font-bold text-white shadow-sm transition hover:-translate-y-px hover:bg-burgundy-bright hover:shadow-md ${
         small ? "px-4 py-2 text-sm" : "px-6 py-3 text-base"
       }`}
     >

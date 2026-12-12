@@ -104,7 +104,7 @@ export function BuyForm({
       {/* ---- 2. optional donation ---- */}
       <Step n={2} title="Add a donation" note="optional" open={open} reached={reached}
         summary={reached > 2 || open !== 2 ? donationSummary : undefined} onOpen={setOpen}>
-        <p className="mb-3 text-sm text-muted">Helps cover venues and competitions. Totally up to you.</p>
+        <p className="mb-3 text-sm text-muted">Helps cover venues and competition fees. Optional.</p>
         <DonationPicker presets={ADDON_DONATION_PRESETS_CENTS} compact zeroOption choice={donation.choice} custom={donation.custom}
           onChange={(choice, custom) => setDonation({ choice, custom })} />
         {/* Continue + a small opt-in recognition checkbox on one row (spec D12). It's always
@@ -133,7 +133,7 @@ export function BuyForm({
               </div>
             ))}
             {donationCents > 0 && (
-              <div className="flex justify-between"><dt>Donation 💛</dt><dd className="tabular-nums">{formatCents(donationCents)}</dd></div>
+              <div className="flex justify-between"><dt>Donation</dt><dd className="tabular-nums">{formatCents(donationCents)}</dd></div>
             )}
             <div className="flex justify-between border-t border-line pt-2 text-base font-bold">
               <dt>Total</dt><dd className="tabular-nums">{formatCents(total)}</dd>
@@ -148,7 +148,7 @@ export function BuyForm({
         {/* Only rendered on step 3, so the browser never blocks on a hidden required field. */}
         {open === 3 && (
           <button disabled={pending || count === 0}
-            className="font-display mt-4 w-full rounded-sm bg-burgundy px-6 py-4 text-lg font-bold text-white hover:bg-burgundy-bright disabled:opacity-60">
+            className="mt-4 w-full rounded-sm bg-burgundy px-6 py-4 text-lg font-bold text-white hover:bg-burgundy-bright disabled:opacity-60">
             {pending ? "One moment…" : `Continue to payment · ${formatCents(total)}`}
           </button>
         )}
@@ -210,7 +210,7 @@ function Step({
 function NextButton({ onClick, disabled, children, className = "mt-4" }: { onClick: () => void; disabled?: boolean; children: ReactNode; className?: string }) {
   return (
     <button type="button" onClick={onClick} disabled={disabled}
-      className={`font-display w-full rounded-sm bg-burgundy px-6 py-3 font-bold text-white hover:bg-burgundy-bright disabled:opacity-50 sm:w-auto ${className}`}>
+      className={`w-full rounded-sm bg-burgundy px-6 py-3 font-bold text-white hover:bg-burgundy-bright disabled:opacity-50 sm:w-auto ${className}`}>
       {children}
     </button>
   );

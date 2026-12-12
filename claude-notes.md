@@ -67,6 +67,7 @@ These notes come from the planning chat where SPEC.md was written. The user alre
 - **Heading fonts follow the logo's lettering style** (bold flared serif, all caps). Cinzel is the first candidate. Body text is a plain sans-serif: **Figtree** (user picked it over Inter, which they disliked).
 - The scanner keeps green/yellow/red for results (not brand colors).
 - **Small corners only** (`rounded-sm`, 4px) on buttons, inputs, cards, badges. No pill buttons or big rounded cards: the user said they look "vibe coded" (2026-11-15).
+- **"Less vibecoded" pass (2026-12-12, user OK'd; a buyer's friend called the site vibecoded and wouldn't pay):** no emojis on public pages; public buttons use Figtree in sentence case (Cinzel only for titles/headings); "How tickets work" removed from home; show page has an **"Organized by"** box (logo, Instagram, email) instead of "Good to know"; footer is plain text links in 3 columns + "Payments are processed securely by Stripe"; a **Secure checkout by Stripe** note (`src/components/SecurePayNote.tsx`) sits under the pay and donate buttons. Emails were left as they are. Still to do by the user: Stripe dashboard Branding (logo + burgundy on Stripe's checkout page) and real photos of the group.
 
 ## Where things stand (updated 2026-11-23)
 

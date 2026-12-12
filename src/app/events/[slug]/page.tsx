@@ -11,6 +11,7 @@ import { Flyer } from "@/components/Flyer";
 import { isDemo } from "@/lib/demo";
 import { formatDate, formatTime } from "@/lib/time";
 import { allInCents, allInLabel, formatCents } from "@/lib/money";
+import { eyebrow } from "@/lib/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -77,28 +78,35 @@ export default async function EventPage(props: PageProps<"/events/[slug]">) {
             <Flyer src={flyer} eventName={event.name} sample={!img} />
           </div>
         ) : (
-          <div className="mt-6 flex justify-center rounded-sm border border-line bg-gradient-to-b from-white to-[#ddeefa] p-6">
+          <div className="mt-6 flex justify-center rounded-sm border border-line bg-page p-6">
             <Image src={logo} alt="" width={150} height={150} />
           </div>
         )}
 
-        {/* Good to know (SPEC §13: fuller page; facts only) */}
-        <div className="mt-6 rounded-sm border border-line bg-page/60 p-4">
-          <h2 className="font-semibold">Good to know</h2>
-          <ul className="mt-2 space-y-1.5 text-sm">
-            <li>🎟️ Your tickets arrive by email right away, each with its own QR code.</li>
-            <li>📱 Show the QR code at the door. Turn your brightness up so it scans fast.</li>
-            {event.doors_at && <li>🚪 Doors open at {formatTime(event.doors_at)}. Seating is first come, first served.</li>}
-            <li>✉️ Lost your tickets? You can get them re-sent anytime.</li>
-          </ul>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <a href={mapUrl} target="_blank" rel="noreferrer" className="rounded-sm border border-edge bg-white px-3 py-1.5 text-sm font-semibold shadow-sm transition hover:border-burgundy">
-              Open in Google Maps
-            </a>
-            <Link href="/lost-ticket" className="rounded-sm border border-edge bg-white px-3 py-1.5 text-sm font-semibold shadow-sm transition hover:border-burgundy">
-              Lost your ticket?
-            </Link>
+        {/* Who's selling: what buyers check to decide a seller is real (like Eventbrite's organizer box). */}
+        <div className="mt-6 border-t border-line pt-5">
+          <h2 className={eyebrow}>Organized by</h2>
+          <div className="mt-3 flex items-center gap-3">
+            <Image src={logo} alt="" width={48} height={48} />
+            <div>
+              <p className="font-semibold">Diatonics A Cappella</p>
+              <p className="text-sm text-muted">Independent a cappella group, New York City</p>
+            </div>
           </div>
+          <ul className="mt-3 space-y-1 text-sm">
+            <li>
+              <a href="https://www.instagram.com/nyu.diatonics/" target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">
+                Instagram @nyu.diatonics
+              </a>
+            </li>
+            <li>
+              Questions? <a href="mailto:diatonics.nyu@gmail.com" className="text-link underline underline-offset-4">diatonics.nyu@gmail.com</a>
+            </li>
+            <li>
+              Tickets arrive by email right away. Lost them?{" "}
+              <Link href="/lost-ticket" className="text-link underline underline-offset-4">Get them re-sent</Link>
+            </li>
+          </ul>
         </div>
         </div>
 

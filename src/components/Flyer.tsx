@@ -36,7 +36,7 @@ export function Flyer({ src, eventName, sample = false }: { src: string; eventNa
           <button
             type="button"
             onClick={() => dialog.current?.close()}
-            className="font-display rounded-sm bg-white px-4 py-2 text-sm font-bold text-ink"
+            className="rounded-sm bg-white px-4 py-2 text-sm font-bold text-ink"
           >
             Close
           </button>

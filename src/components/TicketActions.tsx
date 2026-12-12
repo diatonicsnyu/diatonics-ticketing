@@ -117,7 +117,7 @@ export function TicketActions({
   }
 
   const btn =
-    "font-display rounded-sm px-4 py-2.5 text-sm font-bold disabled:opacity-60";
+    "rounded-sm px-4 py-2.5 text-sm font-bold disabled:opacity-60";
   return (
     <div className="mt-3 w-full">
       <div className="flex flex-wrap justify-center gap-2 sm:justify-start">

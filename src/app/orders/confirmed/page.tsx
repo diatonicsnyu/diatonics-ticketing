@@ -45,8 +45,7 @@ export default async function ConfirmedPage(props: PageProps<"/orders/confirmed"
         {/* Reload every 3 seconds until Stripe confirms the payment. */}
         <meta httpEquiv="refresh" content="3" />
         <div className="text-center">
-          <p className="text-5xl" aria-hidden>🎶</p>
-          <h1 className="font-display mt-2 text-4xl font-black">Confirming your payment…</h1>
+          <h1 className="font-display text-4xl font-black">Confirming your payment…</h1>
           <p className="mt-3 text-muted">This usually takes a few seconds. This page refreshes by itself.</p>
         </div>
       </SiteChrome>
@@ -56,15 +55,14 @@ export default async function ConfirmedPage(props: PageProps<"/orders/confirmed"
   return (
     <SiteChrome>
       <div className="text-center">
-        <p className="text-5xl" aria-hidden>🎉</p>
-        <h1 className="font-display mt-2 text-4xl font-black sm:text-5xl">You&apos;re going!</h1>
+        <h1 className="font-display text-4xl font-black sm:text-5xl">You&apos;re going!</h1>
         <p className="mt-2 text-muted">
           Order {order.orderNo} · Your tickets are below. Tap <strong className="text-ink">Download</strong> on each one to keep it on your phone.
         </p>
         {order.donationCents > 0 && (
           <div className="mt-6 rounded-sm border border-burgundy bg-white px-6 py-4">
             <p className="font-display text-2xl font-black text-burgundy">
-              Thank you for your {formatCents(order.donationCents)} donation! 💛
+              Thank you for your {formatCents(order.donationCents)} donation!
             </p>
             <p className="mt-1 text-balance text-lg">
               It goes straight to our uniforms, venues, mics and everything else that keeps the Diatonics singing.

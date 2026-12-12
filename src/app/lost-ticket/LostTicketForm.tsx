@@ -19,12 +19,12 @@ export function LostTicketForm() {
         />
       </label>
       {state.done && (
-        <p className="rounded-sm border border-link bg-white p-3" role="status">✉️ {state.done}</p>
+        <p className="rounded-sm border border-link bg-white p-3" role="status">{state.done}</p>
       )}
       {state.error && <p className="rounded-sm bg-burgundy p-3 text-white" role="alert">{state.error}</p>}
       <button
         disabled={pending}
-        className="font-display w-full rounded-sm bg-burgundy px-6 py-3 font-bold text-white hover:bg-burgundy-bright disabled:opacity-60 sm:w-auto"
+        className="w-full rounded-sm bg-burgundy px-6 py-3 font-bold text-white hover:bg-burgundy-bright disabled:opacity-60 sm:w-auto"
       >
         {pending ? "Sending…" : "Re-send my tickets"}
       </button>

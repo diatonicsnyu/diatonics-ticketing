@@ -41,8 +41,7 @@ export default async function DonationThanksPage(props: PageProps<"/donate/thank
         {/* Reload every 3 seconds until Stripe confirms the payment. */}
         <meta httpEquiv="refresh" content="3" />
         <div className="text-center">
-          <p className="text-5xl" aria-hidden>🎶</p>
-          <h1 className="font-display mt-2 text-4xl font-black">Confirming your donation…</h1>
+          <h1 className="font-display text-4xl font-black">Confirming your donation…</h1>
           <p className="mt-3 text-muted">This usually takes a few seconds. This page refreshes by itself.</p>
         </div>
       </SiteChrome>
@@ -52,9 +51,8 @@ export default async function DonationThanksPage(props: PageProps<"/donate/thank
   return (
     <SiteChrome>
       <div className="text-center">
-        <p className="text-5xl" aria-hidden>💛</p>
-        <h1 className="font-display mt-2 text-4xl font-black sm:text-5xl">Thank you!</h1>
-        <p className="mt-2 text-lg">Your {formatCents(d.amountCents)} donation is music to our ears. 🎶</p>
+        <h1 className="font-display text-4xl font-black sm:text-5xl">Thank you!</h1>
+        <p className="mt-2 text-lg">Your {formatCents(d.amountCents)} donation means a lot to us.</p>
         {d.recognize && d.displayName && (
           <p className="mt-2 text-muted">
             We&apos;ll thank you as <strong className="text-ink">{d.displayName}</strong> on our supporters list.

@@ -50,7 +50,7 @@ export function DonateForm() {
       {state.error && <p className="rounded-sm bg-burgundy p-3 text-white" role="alert">{state.error}</p>}
 
       <button disabled={pending || amount === 0}
-        className="font-display w-full rounded-sm bg-burgundy px-6 py-4 text-lg font-bold text-white hover:bg-burgundy-bright disabled:opacity-60">
+        className="w-full rounded-sm bg-burgundy px-6 py-4 text-lg font-bold text-white hover:bg-burgundy-bright disabled:opacity-60">
         {pending ? "One moment…" : `Donate ${amount ? formatCents(amount) : ""}`}
       </button>
       <SecurePayNote className="-mt-3" />

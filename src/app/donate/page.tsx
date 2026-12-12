@@ -28,7 +28,7 @@ export default async function DonatePage() {
   return (
     <SiteChrome>
       <h1 className="font-display text-4xl font-black sm:text-5xl">Support the Diatonics</h1>
-      <p className="mt-2 text-lg text-muted">Help us keep the music going. 🎶</p>
+      <p className="mt-2 text-lg text-muted">Help us keep the music going.</p>
 
       {/* Why donate: centered and prominent (spec §12). Never say "tax-deductible". */}
       <section className="mx-auto mt-8 max-w-5xl text-center" aria-labelledby="why-donate">
@@ -57,7 +57,7 @@ export default async function DonatePage() {
             <section>
               <h2 className="font-display text-xl font-bold">Our supporters</h2>
               <ul className="mt-2 space-y-1 text-sm">
-                {supporters.map((n) => <li key={n}>💛 {n}</li>)}
+                {supporters.map((n) => <li key={n}>{n}</li>)}
               </ul>
             </section>
           )}
